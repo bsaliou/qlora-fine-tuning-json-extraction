@@ -1,0 +1,14 @@
+services:
+  agent:
+    build: .
+    stdin_open: true    # nécessaire : app/cli.py est une CLI interactive
+    tty: true
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - WEB_SEARCH_PROVIDER=${WEB_SEARCH_PROVIDER:-duckduckgo}
+    volumes:
+      - ./data:/app/data
+      - memory_store:/app/memory_store
+
+volumes:
+  memory_store:

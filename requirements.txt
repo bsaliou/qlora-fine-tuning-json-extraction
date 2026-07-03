@@ -1,0 +1,28 @@
+# --- Core ---
+python-dotenv==1.0.1
+pydantic==2.7.1
+tenacity==8.4.1                 # retry avec backoff exponentiel
+
+# --- LLM ---
+anthropic==0.28.0
+
+# --- Outils ---
+sqlparse==0.5.0                 # validation statique des requêtes SQL générées (SELECT-only)
+requests==2.32.3                # appel API de recherche web
+duckduckgo-search==6.1.7        # recherche web gratuite, sans clé API (fallback par défaut)
+tavily-python==0.3.3             # optionnel : recherche web de meilleure qualité, nécessite une clé
+
+# --- Mémoire long terme ---
+chromadb==0.5.3
+sentence-transformers==3.0.1
+
+# --- Comparaison LangGraph (optionnel, voir src/agent/graph.py) ---
+langgraph==0.1.5
+langchain-core==0.2.11
+
+# --- Interface ---
+rich==13.7.1                     # CLI interactive lisible (traces d'exécution de l'agent)
+streamlit==1.36.0
+
+# --- Tests ---
+pytest==8.2.2

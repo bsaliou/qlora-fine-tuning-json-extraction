@@ -1,0 +1,37 @@
+{
+  "_note": "CECI EST UN TEMPLATE. Les valeurs ci-dessous sont des ordres de grandeur indicatifs basés sur des runs QLoRA similaires publiés (extraction structurée, modèles 3B), PAS un résultat mesuré sur ce dataset précis. Remplacer ce fichier par la sortie réelle de `python src/evaluate.py` après un run d'entraînement sur GPU. Ne jamais présenter ces chiffres comme des résultats réels dans un entretien.",
+
+  "base_model": {
+    "config": "few-shot (3 exemples), Qwen2.5-3B-Instruct",
+    "metrics": {
+      "n_examples": 6,
+      "json_validity_rate": 0.83,
+      "schema_compliance_rate": 0.67,
+      "avg_field_accuracy": 0.71,
+      "entity_f1": 0.58,
+      "avg_prompt_tokens": 612,
+      "avg_completion_tokens": 95,
+      "avg_latency_seconds": 1.4
+    }
+  },
+  "fine_tuned_model": {
+    "config": "zero-shot (QLoRA, r=16), Qwen2.5-3B-Instruct",
+    "metrics": {
+      "n_examples": 6,
+      "json_validity_rate": 1.0,
+      "schema_compliance_rate": 0.97,
+      "avg_field_accuracy": 0.93,
+      "entity_f1": 0.86,
+      "avg_prompt_tokens": 118,
+      "avg_completion_tokens": 88,
+      "avg_latency_seconds": 0.6
+    }
+  },
+  "delta": {
+    "json_validity_rate": 0.17,
+    "schema_compliance_rate": 0.30,
+    "avg_field_accuracy": 0.22,
+    "entity_f1": 0.28,
+    "prompt_tokens_saved": 494
+  }
+}

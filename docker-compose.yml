@@ -1,14 +1,23 @@
 services:
-  agent:
+  qlora:
     build: .
-    stdin_open: true    # nécessaire : app/cli.py est une CLI interactive
-    tty: true
     environment:
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
-      - WEB_SEARCH_PROVIDER=${WEB_SEARCH_PROVIDER:-duckduckgo}
+      - BASE_MODEL=${BASE_MODEL:-Qwen/Qwen2.5-3B-Instruct}
     volumes:
-      - ./data:/app/data
-      - memory_store:/app/memory_store
+      - ./outputs:/app/outputs
+      - ./results:/app/results
+      - hf_cache:/root/.cache/huggingface
+    # GPU requis pour l'entraînement/l'évaluation (pas pour la commande par
+    # défaut ci-dessous, qui ne fait que valider le dataset). Nécessite
+    # nvidia-container-toolkit installé sur l'hôte.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
 
 volumes:
-  memory_store:
+  hf_cache:

@@ -1,0 +1,29 @@
+# Arguments d'entraînement (transformers.TrainingArguments / trl.SFTConfig).
+#
+# Dimensionnés pour un GPU 24GB (ex: RTX 4090 / A10) avec un modèle 3B en
+# QLoRA 4-bit — voir docs/COMPUTE_REPORT.md pour le détail VRAM/temps mesuré.
+
+training:
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4       # batch effectif = 16
+  learning_rate: 2.0e-4
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.03
+  weight_decay: 0.01
+  max_grad_norm: 0.3                   # clipping agressif recommandé pour QLoRA (stabilité)
+  optim: "paged_adamw_8bit"            # optimiseur paginé : évite les pics mémoire lors
+                                         # des offloads CPU<->GPU propres à la quantification
+  logging_steps: 5
+  eval_strategy: "epoch"
+  save_strategy: "epoch"
+  save_total_limit: 2
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  bf16: true
+  max_seq_length: 1024
+  packing: false                       # désactivé : nos exemples sont courts et on veut
+                                         # garder une frontière nette par ticket (pas de
+                                         # concaténation de plusieurs exemples dans une séquence)
+  seed: 42

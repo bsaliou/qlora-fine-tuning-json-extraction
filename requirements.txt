@@ -1,28 +1,32 @@
-# --- Core ---
+# --- Core ML ---
+torch==2.3.1
+transformers==4.42.4
+datasets==2.20.0
+accelerate==0.31.0
+tokenizers==0.19.1
+
+# --- QLoRA ---
+peft==0.11.1
+bitsandbytes==0.43.1
+trl==0.9.4                     # SFTTrainer
+
+# --- Évaluation ---
+scikit-learn==1.5.0
+jsonschema==4.22.0
+sacrebleu==2.4.2                # utile si tâche génération libre, gardé en option
+
+# --- Déploiement ---
+# vllm==0.5.0                   # décommenter pour servir avec LoRA hot-swap (nécessite CUDA)
+# llama-cpp-python==0.2.79      # décommenter pour tester le GGUF localement
+
+# --- Monitoring / reporting ---
+wandb==0.17.3                   # optionnel, tracking des runs d'entraînement
+pandas==2.2.2
+matplotlib==3.9.0
+pynvml==11.5.0                  # mesure VRAM / usage GPU pour le rapport de coût
+
+# --- Utils ---
 python-dotenv==1.0.1
 pydantic==2.7.1
-tenacity==8.4.1                 # retry avec backoff exponentiel
-
-# --- LLM ---
-anthropic==0.28.0
-
-# --- Outils ---
-sqlparse==0.5.0                 # validation statique des requêtes SQL générées (SELECT-only)
-requests==2.32.3                # appel API de recherche web
-duckduckgo-search==6.1.7        # recherche web gratuite, sans clé API (fallback par défaut)
-tavily-python==0.3.3             # optionnel : recherche web de meilleure qualité, nécessite une clé
-
-# --- Mémoire long terme ---
-chromadb==0.5.3
-sentence-transformers==3.0.1
-
-# --- Comparaison LangGraph (optionnel, voir src/agent/graph.py) ---
-langgraph==0.1.5
-langchain-core==0.2.11
-
-# --- Interface ---
-rich==13.7.1                     # CLI interactive lisible (traces d'exécution de l'agent)
-streamlit==1.36.0
-
-# --- Tests ---
+tqdm==4.66.4
 pytest==8.2.2

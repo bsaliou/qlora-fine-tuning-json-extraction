@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SupportTicketExtraction",
+  "description": "Schéma d'extraction structurée pour des tickets de support client e-commerce.",
+  "type": "object",
+  "required": ["category", "priority", "sentiment", "requested_action"],
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "livraison",
+        "remboursement",
+        "produit_defectueux",
+        "facturation",
+        "compte_utilisateur",
+        "question_produit",
+        "annulation_commande",
+        "autre"
+      ]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["basse", "moyenne", "haute", "critique"]
+    },
+    "sentiment": {
+      "type": "string",
+      "enum": ["positif", "neutre", "negatif", "tres_negatif"]
+    },
+    "requested_action": {
+      "type": "string",
+      "enum": [
+        "remboursement_total",
+        "remboursement_partiel",
+        "echange_produit",
+        "reexpedition",
+        "information",
+        "mise_a_jour_compte",
+        "escalade_humaine",
+        "aucune_action_specifique"
+      ]
+    },
+    "order_id": {
+      "type": ["string", "null"],
+      "description": "Numéro de commande mentionné, null si absent"
+    },
+    "product_mentioned": {
+      "type": ["string", "null"]
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {"type": "string", "enum": ["date", "montant", "email", "numero_commande", "nom_produit"]},
+          "value": {"type": "string"}
+        },
+        "required": ["type", "value"]
+      }
+    }
+  }
+}

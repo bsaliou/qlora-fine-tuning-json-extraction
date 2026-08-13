@@ -1,0 +1,27 @@
+# Configuration de la quantification 4-bit (bitsandbytes) et des adaptateurs LoRA.
+#
+# Choix justifiés dans docs/DESIGN_CHOICES.md §2 (pourquoi QLoRA plutôt que
+# LoRA classique ou full fine-tuning) et §3 (pourquoi ces valeurs de rang/alpha).
+
+quantization:
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"          # NormalFloat4 : quantification adaptée à une distribution
+                                        # de poids ~gaussienne, meilleure que fp4 à budget égal
+  bnb_4bit_compute_dtype: "bfloat16"   # calculs en bf16 malgré des poids stockés en 4-bit
+  bnb_4bit_use_double_quant: true      # quantifie aussi les constantes de quantification
+                                        # (gain mémoire supplémentaire ~0.4 bit/paramètre)
+
+lora:
+  r: 16                                # rang des matrices de décomposition low-rank
+  lora_alpha: 32                       # facteur d'échelle (règle empirique : alpha = 2*r)
+  lora_dropout: 0.05
+  bias: "none"
+  target_modules:                      # modules d'attention + MLP, pas seulement q_proj/v_proj
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  task_type: "CAUSAL_LM"

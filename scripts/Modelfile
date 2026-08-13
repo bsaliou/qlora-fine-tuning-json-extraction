@@ -1,0 +1,15 @@
+# Modelfile Ollama pour le modèle fine-tuné d'extraction de tickets support.
+#
+# Usage :
+#   ollama create support-extractor -f scripts/Modelfile
+#   ollama run support-extractor "Ma commande FR12345 n'est jamais arrivée, je veux un remboursement."
+
+FROM ./outputs/gguf/model-Q4_K_M.gguf
+
+SYSTEM """Tu extrais les informations d'un ticket de support client au format JSON strict, selon le schéma fourni. Ne réponds que par le JSON, sans texte autour."""
+
+# Génération déterministe : on veut une extraction reproductible, pas de créativité
+PARAMETER temperature 0.0
+PARAMETER top_p 1.0
+PARAMETER num_ctx 2048
+PARAMETER stop "<|im_end|>"

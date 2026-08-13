@@ -1,10 +1,14 @@
 __pycache__/
 *.pyc
 .env
-data/sample.db
-memory_store/
+outputs/
+wandb/
+*.safetensors
+*.gguf
+*.bin
 .venv/
 venv/
 .DS_Store
 *.log
+checkpoints/
 .pytest_cache/
